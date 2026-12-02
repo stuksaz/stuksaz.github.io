@@ -27,6 +27,7 @@ QR = (Path(__file__).parent / "qr-ilustrace.txt").read_text(encoding="utf-8")
 # pořadí = pořadí v navigaci „předchozí / další“
 PORADI = [
     ("middleware.html", "Middleware Ventilek"),
+    ("ventilek-desk.html", "Ventilek Desk"),
     ("kompresory-vzduchotechnika.html", "Kompresory-Vzduchotechnika.cz"),
     ("zakaznicka-aplikace.html", "Zákaznická aplikace"),
     ("sablona-eshopu.html", "Šablona e-shopu"),
@@ -52,16 +53,16 @@ def shot(src, alt, bar, w=1280, h=800, eager=False):
     )
 
 
-def phone(src, alt, eager=False, tag="figure"):
+def phone(src, alt, eager=False, tag="figure", w=600, h=1022):
     load = "" if eager else ' loading="lazy"'
-    return f'<{tag} class="phone"><img src="assets/{src}" alt="{alt}" width="600" height="1022"{load}></{tag}>'
+    return f'<{tag} class="phone"><img src="assets/{src}" alt="{alt}" width="{w}" height="{h}"{load}></{tag}>'
 
 
-def stage(desk, desk_alt, bar, mob, mob_alt, h=800):
+def stage(desk, desk_alt, bar, mob, mob_alt, h=800, mw=600, mh=1022):
     return (
         '<div class="pj-stage">'
         + shot(desk, desk_alt, bar, h=h, eager=True)
-        + phone(mob, mob_alt, eager=True)
+        + phone(mob, mob_alt, eager=True, w=mw, h=mh)
         + "</div>"
     )
 
@@ -163,11 +164,21 @@ VIZ_PAROVANI = (
 
 VIZ_KUSKA = stage(
     "kuska-uvod.webp",
-    "Návrh webu Martina Kušky: úvodní stránka",
-    "Martin Kuška · návrh webu",
+    "Web Martina Kušky: úvodní stránka",
+    "martinkuska.cz",
     "kuska-mobil.webp",
-    "Návrh webu Martina Kušky v mobilu",
-) + '<p class="pj-note">Snímky z rozpracované verze webu.</p>'
+    "Web Martina Kušky v mobilu",
+)
+
+VIZ_DESK = stage(
+    "desk-uvod.webp",
+    "Ventilek Desk: seznam dotazů, rozepsaný tiket a karta zákazníka s objednávkami",
+    "Ventilek Desk · ukázková data",
+    "desk-mobil.webp",
+    "Ventilek Desk v mobilu: fronta Na tahu se spodní nabídkou",
+    mw=390,
+    mh=844,
+) + '<p class="pj-note">Snímky s ukázkovými daty: zákazníci, kolegové i čísla jsou vymyšlené.</p>'
 
 VIZ_DUNDEE = f"""<div class="mock">
             <p class="mock__bar"><span class="vlog__dot" aria-hidden="true"></span>Administrace · poptávky</p>
@@ -246,6 +257,67 @@ CTA_APP = (
 
 PROJEKTY = [
     dict(
+        slug="ventilek-desk.html",
+        zverejneno="2026-12-02",
+        title="Ventilek Desk, zákaznická podpora e-shopu",
+        desc="Vlastní aplikace pro zákaznickou podporu e-shopu: e-maily, telefony a úkoly na jednom místě, karta zákazníka z e-shopu i účetnictví, AI našeptávač a překlady.",
+        eyebrow="Vlastní software · v provozu od listopadu 2026",
+        h1="Ventilek Desk",
+        lead="Aplikace pro zákaznickou podporu e-shopu Kompresory-Vzduchotechnika.cz. E-maily, telefony a úkoly jsou na jednom místě a u každého dotazu je hned vidět, kdo píše, co u nás nakoupil a co je potřeba udělat. Běží od listopadu 2026 a postupně přebírá podporu ze SupportBoxu.",
+        meta=["počítač i mobil", "AI našeptávač", "překlady", "napojení na ústřednu"],
+        actions=[],
+        visual=VIZ_DESK,
+        stats=[
+            ("227 000+", "tiketů v historii od roku 2017"),
+            ("360 000+", "zpráv, ve kterých se dá hledat"),
+            ("23 000", "položek katalogu pro AI našeptávač"),
+            ("1 místo", "pro e-maily, telefony i úkoly"),
+        ],
+        zadani_h2="Jedna odpověď, pět otevřených oken",
+        zadani=[
+            ("Informace všude jinde", "Na jednu odpověď bylo potřeba otevřít e-mail, e-shop, účetnictví v ABŘE, stránku dopravce a reklamace v Retinu."),
+            ("Telefony mimo systém", "Zmeškaný hovor se snadno ztratil a z telefonátu nezůstal záznam, na který by mohl navázat kolega."),
+            ("Zákazníci v pěti jazycích", "E-maily chodí česky, slovensky, polsky, německy i anglicky. Psát odpověď v cizím jazyce trvá a snadno se splete číslo nebo kód."),
+        ],
+        reseni="Ventilek Desk spojuje <strong>e-maily, telefony, úkoly a všechno, co o zákazníkovi víme</strong>, do jedné aplikace. Data bere z e-shopu, účetnictví, od dopravců i z reklamací. AI navrhne další krok a pomůže s cizími jazyky, rozhoduje a odesílá vždy člověk.",
+        moduly_h2="Všechno k zákazníkovi na jednom místě",
+        moduly=[
+            ("Fronty a přehled na první pohled", "Fronty Na tahu, Čeká na zákazníka, Zavolat zpět a Úkoly. Přehled ukáže, kdo na co čeká a jak dlouho, kolik dnes volalo lidí a jak rychle odpovídáme.", "Je jasné, co je na řadě, a nic nezapadne."),
+            ("Celá historie od roku 2017", "Přes 227 000 tiketů a 360 000 zpráv. Hledá se podle čísla objednávky, IČO, kódu zboží, e-mailu nebo telefonu.", "U každého zákazníka je vidět, co s námi kdy řešil."),
+            ("Karta zákazníka u každého dotazu", "Objednávky z e-shopu, nabídky, faktury a objednávky z ABRY, zásilky se stavem u dopravce, reklamace z Retina a předchozí komunikace. Nabídku nebo fakturu jde jedním klikem přiložit jako PDF.", "Odpověď bez přepínání mezi systémy."),
+            ("Telefony napojené na ústřednu", "Při zvonění se ukáže, kdo volá a co u nás nakupoval. Zmeškané hovory čekají ve frontě Zavolat zpět, hovory mají nahrávku a přepis a volá se jedním klikem.", "Žádný zmeškaný hovor nepropadne."),
+            ("Poznámky a úkoly z hovoru", "Co se po telefonu domluvilo, zůstane jako poznámka u zákazníka. Z poznámky vznikne úkol s termínem pro kolegu.", "Na hovor jde navázat i za týden."),
+            ("AI našeptávač", "Z e-mailu nebo přepisu hovoru navrhne, o co jde, jaký je další krok a které produkty z katalogu 23 000 položek se hodí. Přehled AI v podpoře ukáže, kolik to stojí a kolik času to ušetří.", "Rychlejší a přesnější odpověď i u složité poptávky."),
+            ("Odpověď v jazyce zákazníka", "Cizojazyčný e-mail tým čte česky a odpovídá česky. Zákazník dostane odpověď ve svém jazyce. Před odesláním se hlídají čísla, kódy a odborné výrazy a text jde přeložit zpátky pro kontrolu.", "Podpora pro zahraniční zákazníky bez překladatele."),
+            ("Šablony, které se vyplní samy", "Do šablony se doplní objednávka, zásilka, faktura nebo termín z karty zákazníka. Co chybí, zůstane označené žlutě a dokud to tam je, zpráva neodejde.", "Méně psaní a žádné zapomenuté údaje."),
+            ("Podpisy a akční bannery", "Podpis podle přihlášeného člověka, automaticky přeložený do jazyka zákazníka. Pod ním banner aktuální akce s platností od–do. Bannery se samy střídají a počítají kliknutí.", "Každá odpověď zároveň připomene akci."),
+            ("Týmová práce", "Je vidět, kdo má tiket otevřený nebo právě píše, takže zákazník nedostane dvě odpovědi. Zmínky kolegů, odložení tiketu na určitý čas, hromadné akce a historie každého tiketu.", "Kolegové si nepřekážejí."),
+            ("Ochrana před podvody", "Varování u podvodných e-mailů: falešné odkazy, nebezpečné přílohy nebo „změna bankovního účtu“. Spam se třídí ve vlastní správě.", "Méně rizika, že někdo naletí."),
+            ("Mobil jako aplikace", "Desk se nainstaluje do počítače i do mobilu. V mobilu má spodní nabídku, psaní přes celou obrazovku a upozornění na nové e-maily a zmeškané hovory.", "Podpora po ruce i mimo kancelář."),
+        ],
+        pod_povrchem=[
+            ("middleware.html", "Middleware Ventilek", "Desk je jeho součástí: data z e-shopu, ABRY, od dopravců a z Retina bere z middlewaru."),
+        ],
+        galerie=[
+            ("shot", "desk-prehled.webp", "Přehled: kdo na co čeká, dnešní telefony a úkoly.", "Ventilek Desk · přehled", 731),
+            ("shot", "desk-telefony.webp", "Zmeškaný hovor s nahrávkou a přepisem, vpravo karta zákazníka.", "Ventilek Desk · zavolat zpět", 800),
+            ("phone", "desk-mobil-hovor.webp", "Hovor v mobilu s přepisem.", 390, 844),
+            ("shot", "desk-naseptavac.webp", "Poznámka k hovoru a AI našeptávač s návrhem produktů.", "Ventilek Desk · našeptávač", 800),
+            ("shot", "desk-psani.webp", "Psaní odpovědi. Desk upozorní, že na stejném tiketu právě píše kolegyně.", "Ventilek Desk · odpověď", 800),
+            ("phone", "desk-mobil-preklad.webp", "Odpověď napsaná česky, zákazník ji dostane německy.", 300, 540),
+        ],
+        galerie_note="Snímky s ukázkovými daty: zákazníci, kolegové, čísla i částky jsou vymyšlené.",
+        postup=[
+            ("Historie a souběžný provoz", "Nejdřív se převzala celá historie podpory od roku 2017. Nové e-maily pak Desk četl souběžně se SupportBoxem, aby se nic neztratilo."),
+            ("Karta zákazníka a telefony", "Napojení na e-shop, účetnictví ABRA, dopravce, reklamace v Retinu a telefonní ústřednu."),
+            ("AI a jazyky", "Našeptávač, překlady s kontrolou čísel a kódů, podpisy a bannery v jazyce zákazníka."),
+            ("Postupné přebírání podpory", "Čtení, poznámky, stavy, přidělování, telefony a úkoly běží naostro. Odesílání odpovědí zákazníkům je ve zkušebním provozu, než se zapne pro celý tým."),
+        ],
+        tech="Vlastní aplikace (PWA) · middleware Ventilek · ABRA Flexi · Shoptet · Retino · ústředna OptimCall · AI",
+        cta=CTA_FIRMA,
+        fakta=[("Stav", "V provozu od listopadu 2026"), ("Pro", "Kompresory-Vzduchotechnika.cz"), ("Běží na", "počítači i v mobilu")],
+    ),
+    dict(
         slug="kompresory-vzduchotechnika.html",
         title="Kompresory-Vzduchotechnika.cz",
         desc="Rodinný e-shop se stlačeným vzduchem v pěti jazycích, který vede Zdeněk Štuksa. Poradenství, B2B ceníky, kalkulačky a vlastní systémy pod povrchem.",
@@ -278,6 +350,7 @@ PROJEKTY = [
         ],
         pod_povrchem=[
             ("middleware.html", "Middleware Ventilek", "Propojuje e-shop s účetnictvím a dvaceti dalšími službami."),
+            ("ventilek-desk.html", "Ventilek Desk", "Zákaznická podpora: e-maily, telefony a karta zákazníka."),
             ("sablona-eshopu.html", "Vlastní šablona", "Vzhled, košík a noční kontroly e-shopu."),
             ("zakaznicka-aplikace.html", "Zákaznická aplikace", "Objednávky, zásilky a doklady v mobilu."),
         ],
@@ -441,11 +514,11 @@ PROJEKTY = [
         slug="martin-kuska.html",
         title="Martin Kuška, obsahový specialista a spisovatel",
         desc="Web pro obsahového specialistu, autora románů z Křivoklátska a lektora jízdy na kole. Pro každý obor vlastní stránka a formulář, měření se souhlasem.",
-        eyebrow="Web pro přítele · rozpracováno",
+        eyebrow="Web pro přítele · spuštěno",
         h1="Martin Kuška",
         lead="Osobní web pro obsahového specialistu, který píše odborné texty a obsahové strategie pro firmy, romány z Křivoklátska, provází krajinou a učí jezdit na kole v terénu. Práce pro firmy je na prvním místě, ostatní obory mají každý vlastní stránku.",
         meta=["Astro", "SEO + GEO", "strukturovaná data", "GA4 se souhlasem"],
-        actions=[],
+        actions=[("Otevřít web ↗", "https://www.martinkuska.cz/")],
         visual=VIZ_KUSKA,
         stats=[
             ("4", "obory, každý s vlastní stránkou"),
@@ -470,16 +543,16 @@ PROJEKTY = [
             ("Rychlý statický web", "Postavený na Astru: stránky jsou předem hotové, bez zbytečného JavaScriptu, a fungují i na slabém signálu.", "Web se načte hned i v lese."),
         ],
         galerie=[
-            ("shot", "kuska-uvod.webp", "Úvod: obsahový specialista a Martinův příběh.", "Martin Kuška · úvod", 800),
-            ("shot", "kuska-firmy.webp", "Obsah a strategie pro firmy.", "Martin Kuška · pro firmy", 800),
-            ("shot", "kuska-spisovatel.webp", "Spisovatel se čtyřmi knihami a besedami.", "Martin Kuška · spisovatel", 800),
-            ("shot", "kuska-kolo.webp", "Kurzy jízdy na kole v terénu.", "Martin Kuška · kurzy na kole", 800),
+            ("shot", "kuska-uvod.webp", "Úvod: obsahový specialista a Martinův příběh.", "martinkuska.cz", 800),
+            ("shot", "kuska-firmy.webp", "Obsah a strategie pro firmy.", "martinkuska.cz/obsah-a-strategie/", 800),
+            ("shot", "kuska-spisovatel.webp", "Spisovatel se čtyřmi knihami a besedami.", "martinkuska.cz/spisovatel/", 800),
+            ("shot", "kuska-kolo.webp", "Kurzy jízdy na kole v terénu.", "martinkuska.cz/kurzy-jizdy-na-kole/", 800),
             ("phone", "kuska-mobil.webp", "Úvod v mobilu."),
         ],
-        galerie_note="Snímky z rozpracované verze webu. Termíny, ceny a některé fotky jsou zatím jen ukázka.",
+        galerie_note="Snímky ze spuštěného webu martinkuska.cz.",
         tech="Astro · strukturovaná data JSON-LD · Google Analytics 4 s režimem souhlasu v2",
         cta=CTA_WEB,
-        fakta=[("Stav", "Rozpracováno"), ("Pro", "Martin Kuška"), ("Postaveno na", "Astro")],
+        fakta=[("Stav", "Spuštěno, martinkuska.cz"), ("Pro", "Martin Kuška"), ("Postaveno na", "Astro")],
     ),
     dict(
         slug="dundee-agency.html",
@@ -728,10 +801,11 @@ def render_gallery(items, note):
                 + f"<figcaption>{cap}</figcaption></figure></li>"
             )
         else:
-            _, src, cap = it
+            _, src, cap = it[:3]
+            w, h = it[3:5] if len(it) > 3 else (600, 1022)
             out.append(
                 '          <li class="gallery__phone"><figure>'
-                + phone(src, cap, tag="div")
+                + phone(src, cap, tag="div", w=w, h=h)
                 + f"<figcaption>{cap}</figcaption></figure></li>"
             )
     html = '        <ul class="gallery">\n' + "\n".join(out) + "\n        </ul>"
@@ -908,7 +982,7 @@ def render_page(p):
                     "description": p["desc"],
                     "inLanguage": "cs",
                     "isPartOf": {"@id": f"{WEB}/#web"},
-                    "datePublished": cas(SPUSTENI),
+                    "datePublished": cas(p.get("zverejneno", SPUSTENI)),
                     "dateModified": "__CAS__",
                     "author": {
                         "@type": "Person",
